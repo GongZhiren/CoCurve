@@ -9,7 +9,7 @@ how removals interact, then conditions every pruning step on what has already
 been removed.**
 
 <p align="center">
-  <a href="https://gongzhiren.github.io/personal-website/"><strong>Zhiren Gong</strong></a>, Zeng Zihao, Tiantong Wang, Yixin Wang, Honoka Anada, Zijie Wang, Ming Xiao, Chau Yuen, Wei Yang Bryan Lim
+  <a href="https://gongzhiren.github.io/personal-website/"><strong>Zhiren Gong</strong></a>, Zihao Zeng, Tiantong Wang, Yixin Wang, Honoka Anada, Zijie Wang, Ming Xiao, Chau Yuen, Wei Yang Bryan Lim
 </p>
 
 <table>
@@ -413,10 +413,11 @@ artifact contract, expected variation, and troubleshooting.
 ```bibtex
 @article{gong2026cocurve,
   title   = {CoCurve: Cross-Module Co-Pruning Curvature for Structured LLM Pruning},
-  author  = {Gong, Zhiren and Zeng, Zihao and Wang, Tiantong and Anada, Honoka and
-             Wang, Yixin and Wang, Zijie and Xiao, Ming and Yuen, Chau and
+  author  = {Gong, Zhiren and Zeng, Zihao and Wang, Tiantong and Wang, Yixin and
+             Anada, Honoka and Wang, Zijie and Xiao, Ming and Yuen, Chau and
              Lim, Wei Yang Bryan},
   journal = {arXiv preprint arXiv:2607.17568},
+  url     = {https://arxiv.org/abs/2607.17568},
   year    = {2026}
 }
 ```

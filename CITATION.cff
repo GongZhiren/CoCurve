@@ -10,10 +10,10 @@ authors:
     given-names: Zihao
   - family-names: Wang
     given-names: Tiantong
-  - family-names: Anada
-    given-names: Honoka
   - family-names: Wang
     given-names: Yixin
+  - family-names: Anada
+    given-names: Honoka
   - family-names: Wang
     given-names: Zijie
   - family-names: Xiao
@@ -25,3 +25,30 @@ authors:
 repository-code: "https://github.com/GongZhiren/CoCurve"
 url: "https://gongzhiren.github.io/CoCurve-website/"
 date-released: 2026-09-22
+preferred-citation:
+  type: article
+  title: "CoCurve: Cross-Module Co-Pruning Curvature for Structured LLM Pruning"
+  authors:
+    - family-names: Gong
+      given-names: Zhiren
+    - family-names: Zeng
+      given-names: Zihao
+    - family-names: Wang
+      given-names: Tiantong
+    - family-names: Wang
+      given-names: Yixin
+    - family-names: Anada
+      given-names: Honoka
+    - family-names: Wang
+      given-names: Zijie
+    - family-names: Xiao
+      given-names: Ming
+    - family-names: Yuen
+      given-names: Chau
+    - family-names: Lim
+      given-names: Wei Yang Bryan
+  year: 2026
+  identifiers:
+    - type: doi
+      value: 10.48550/arXiv.2607.17568
+  url: "https://arxiv.org/abs/2607.17568"
