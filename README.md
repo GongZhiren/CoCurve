@@ -1,65 +1,46 @@
-<div align="center">
-
-# CoCurve
-
-### Cross-Module Co-Pruning Curvature for Structured LLM Pruning
-
-**CoCurve treats structured pruning as a set-dependent decision: it measures
-how removals interact, then conditions every pruning step on what has already
-been removed.**
-
 <p align="center">
-  <a href="https://gongzhiren.github.io/personal-website/"><strong>Zhiren Gong</strong></a>, Zihao Zeng, Tiantong Wang, Yixin Wang, Honoka Anada, Zijie Wang, Ming Xiao, Chau Yuen, Wei Yang Bryan Lim
+  <a name="cocurve"></a>
+  <a href="https://gongzhiren.github.io/CoCurve-website/"><img src="assets/banner.png" width="100%" alt="CoCurve project page"></a>
 </p>
 
+<h2 align="center">Cross-Module Co-Pruning Curvature for Structured LLM Pruning</h2>
+
+<p align="center">
+  CoCurve updates the pruning risk of attention and feed-forward units after each removal.<br>
+  <strong>42 ready-to-use masks</strong> · 6 language models · 3 vision-language models
+</p>
+
+<p align="center">
+  <a href="https://gongzhiren.github.io/personal-website/"><strong>Zhiren&nbsp;Gong</strong></a> · Zihao&nbsp;Zeng · Tiantong&nbsp;Wang · Yixin&nbsp;Wang · Honoka&nbsp;Anada · Zijie&nbsp;Wang · Ming&nbsp;Xiao · Chau&nbsp;Yuen · Wei&nbsp;Yang&nbsp;Bryan&nbsp;Lim
+</p>
+
+<div align="center">
 <table>
   <tr>
-    <td align="center">
-      <a href="https://arxiv.org/abs/2607.17568"><strong>📄 Read the paper</strong></a><br>
-      <sub>Method, theory, and complete results</sub>
+    <td align="center" width="230">
+      <a href="https://arxiv.org/abs/2607.17568"><strong>📄 Paper</strong></a><br>
+      <sub>arXiv</sub>
     </td>
-    <td align="center">
-      <a href="https://gongzhiren.github.io/CoCurve-website/"><strong>🌐 Explore the project</strong></a><br>
-      <sub>Visual story and interactive results</sub>
+    <td align="center" width="230">
+      <a href="https://gongzhiren.github.io/CoCurve-website/"><strong>🌐 Project</strong></a><br>
+      <sub><a href="https://gongzhiren.github.io/CoCurve-website/tutorial.html">Tutorial</a></sub>
     </td>
-    <td align="center">
-      <a href="https://gongzhiren.github.io/CoCurve-website/tutorial.html"><strong>▶ Watch the tutorial</strong></a><br>
-      <sub>A guided walkthrough of CoCurve</sub>
-    </td>
-    <td align="center">
-      <a href="#publication-locked-artifacts"><strong>📦 Use the artifacts</strong></a><br>
-      <sub>Evaluate without rebuilding curvature</sub>
+    <td align="center" width="230">
+      <a href="#publication-locked-artifacts"><strong>📦 Masks</strong></a><br>
+      <sub>Evaluate</sub>
     </td>
   </tr>
 </table>
 
-[![Paper](https://img.shields.io/badge/arXiv-2607.17568-b31b1b.svg)](https://arxiv.org/abs/2607.17568)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org)
-[![Paper artifacts](https://img.shields.io/badge/paper_masks-42_verified-brightgreen.svg)](#publication-locked-artifacts)
-[![CI](https://github.com/GongZhiren/CoCurve/actions/workflows/ci.yml/badge.svg)](https://github.com/GongZhiren/CoCurve/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Paper](https://img.shields.io/badge/arXiv-2607.17568-b31b1b.svg?style=flat-square)](https://arxiv.org/abs/2607.17568)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg?style=flat-square)](https://www.python.org)
+[![Paper artifacts](https://img.shields.io/badge/masks-42-078579.svg?style=flat-square)](#publication-locked-artifacts)
+[![CI](https://github.com/GongZhiren/CoCurve/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/GongZhiren/CoCurve/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-078579.svg?style=flat-square)](LICENSE)
 
-[Why CoCurve?](#why-cocurve) · [Results](#headline-results) · [Quick start](#quick-start) · [Artifacts](#publication-locked-artifacts) · [End to end](#end-to-end-reproduction) · [VLMs](#vision-language-models) · [Reproducibility](REPRODUCIBILITY.md)
+[**Method**](#why-cocurve) · [**Results**](#headline-results) · [**Quick&nbsp;start**](#quick-start) · [**Rebuild**](#end-to-end-reproduction) · [**VLMs**](#vision-language-models) · [**Reproduce**](REPRODUCIBILITY.md) · [**Citation**](#citation)
 
 </div>
-
-<p align="center">
-  <img src="assets/fig_overview.png" alt="CoCurve: single-unit probing, co-pruning curvature, and interaction-conditioned structured pruning" width="100%">
-</p>
-
-<p align="center"><em>CoCurve turns single-unit forward ablations into a signed co-pruning matrix, then uses its node and edge risks to select one joint attention–FFN structure.</em></p>
-
-## News
-
-- **November 2026 — reconstruction and checkpoint reuse.** Added fixed-mask OBS,
-  FFN refinement, nine evaluated refinement masks, continued LoRA recovery,
-  and a loader for physically sliced checkpoints.
-  See [Reconstruction and checkpoints](docs/reconstruction.md).
-- **September 2026 — complete paper reproduction release.** Added the final
-  LLM/VLM implementation, all 42 publication masks and curvature matrices,
-  direct evaluation, exact mask reconstruction, recovery and quantization
-  recipes, physical slicing, tests, and release checks.
-- **July 2026 — initial release.** Released the first LLM CoCurve pipeline.
 
 ## Why CoCurve?
 
@@ -75,6 +56,12 @@ attention and feed-forward units and represents their joint predictive risk as:
 
 The matrix is obtained from one forward ablation per unit. No labels, gradients,
 or quadratic pairwise intervention sweep are required.
+
+<p align="center">
+  <img src="assets/fig_overview.png" alt="CoCurve: single-unit probing, co-pruning curvature, and interaction-conditioned structured pruning" width="100%">
+</p>
+
+<p align="center"><em>CoCurve turns single-unit forward ablations into a signed co-pruning matrix, then uses its node and edge risks to select one joint attention–FFN structure.</em></p>
 
 ## Headline results
 
@@ -100,6 +87,9 @@ or quadratic pairwise intervention sweep are required.
 <p align="center"><em>One view of the measured quality–deployment frontier: pruning changes parameter count, memory, and throughput, while lightweight recovery exposes the retained structure's recovery boundary.</em></p>
 
 ## Quick start
+
+Start with the [bundled masks](#publication-locked-artifacts) for direct evaluation.
+To rebuild them, [choose a reproduction path](#choose-a-reproduction-path) after installation.
 
 ### Install
 
@@ -407,6 +397,18 @@ and model-loading examples.
 
 See [REPRODUCIBILITY.md](REPRODUCIBILITY.md) for the complete protocol,
 artifact contract, expected variation, and troubleshooting.
+
+## News
+
+- **November 2026 — reconstruction and checkpoint reuse.** Added fixed-mask OBS,
+  FFN refinement, nine evaluated refinement masks, continued LoRA recovery,
+  and a loader for physically sliced checkpoints.
+  See [Reconstruction and checkpoints](docs/reconstruction.md).
+- **September 2026 — complete paper reproduction release.** Added the final
+  LLM/VLM implementation, all 42 publication masks and curvature matrices,
+  direct evaluation, exact mask reconstruction, recovery and quantization
+  recipes, physical slicing, tests, and release checks.
+- **July 2026 — initial release.** Released the first LLM CoCurve pipeline.
 
 ## Citation
 
